@@ -7,7 +7,7 @@ This guide extends the pattern from [you have your own CI](./your-own-ci.md) —
 By the end you'll have:
 
 - A bundle that generates `pyproject.toml` / `src/<product>/` / `tests/` / `Dockerfile` / `README.md` / `.editorconfig` / `.pre-commit-config.yaml` — driven by `contract.metadata`.
-- A contract that produces a fully-configured project from `fluid generate custom-scaffold`.
+- A contract that produces a fully-configured project from `fluid generate-custom-scaffold`.
 
 Realistic time end-to-end: **20–30 minutes**.
 
@@ -63,7 +63,7 @@ extensions:
       - use: skel:main
 EOF
 
-fluid generate custom-scaffold
+fluid generate-custom-scaffold
 ```
 
 Output:
@@ -227,7 +227,7 @@ This entire project layout is generated. To pull in template updates:
 
 ```bash
 # bump ref in contract.fluid.yaml: skel.source.ref: v1.0.0 → v1.1.0
-fluid generate custom-scaffold
+fluid generate-custom-scaffold
 git diff      # review the platform team's changes
 ```
 ```
@@ -413,13 +413,13 @@ extensions:
 
 ```bash
 # product-team workspace
-fluid generate custom-scaffold
+fluid generate-custom-scaffold
 git add . && git commit -m "Initial project skeleton from project-bundle v1.0.0"
 ```
 
 ## You'll know it worked when
 
-- `fluid generate custom-scaffold` writes the full project skeleton — pyproject.toml, README.md, Dockerfile, .editorconfig, .pre-commit-config.yaml, plus `src/<product_id>/__init__.py` and `tests/test_smoke.py`.
+- `fluid generate-custom-scaffold` writes the full project skeleton — pyproject.toml, README.md, Dockerfile, .editorconfig, .pre-commit-config.yaml, plus `src/<product_id>/__init__.py` and `tests/test_smoke.py`.
 - The Python module name in `src/` matches the kebab-case `metadata.id` with dashes replaced by underscores (`order-events` → `order_events`).
 - `pytest` passes immediately on the generated skeleton (the smoke test imports `main()` and asserts it returns 0).
 - `pip install -e ".[dev]"` succeeds — your `pyproject.toml.j2` produced a valid TOML.
